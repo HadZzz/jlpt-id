@@ -31,18 +31,26 @@ class _KanjiScreenState extends State<KanjiScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.getBackgroundColor(context),
       appBar: AppBar(
+        backgroundColor: AppTheme.getBackgroundColor(context),
+        foregroundColor: AppTheme.getTextColor(context),
         title: Consumer<LearningProvider>(
           builder: (context, provider, child) {
             final totalKanji = provider.kanji.length;
-            return Text('漢字学習 ($totalKanji items)');
+            return Text(
+              '漢字学習 ($totalKanji items)',
+              style: AppTheme.getCalligraphyTitle(context),
+            );
           },
         ),
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
           labelColor: AppTheme.indigoBlue,
-          unselectedLabelColor: Colors.grey,
+          unselectedLabelColor: Theme.of(context).brightness == Brightness.dark
+              ? AppTheme.darkMuted
+              : Colors.grey,
           indicatorColor: AppTheme.indigoBlue,
           tabs: _levels.map((level) => Consumer<LearningProvider>(
             builder: (context, provider, child) {
@@ -79,17 +87,7 @@ class _KanjiScreenState extends State<KanjiScreen>
             final item = kanjiItems[index];
             return Container(
               margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 5,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
+              decoration: AppTheme.getCalligraphyCard(context),
               child: ListTile(
                 contentPadding: const EdgeInsets.all(16),
                 leading: Container(
@@ -112,9 +110,8 @@ class _KanjiScreenState extends State<KanjiScreen>
                 ),
                 title: Text(
                   item.japanese,
-                  style: const TextStyle(
+                  style: AppTheme.getCalligraphyTitle(context).copyWith(
                     fontSize: 24,
-                    fontWeight: FontWeight.bold,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -124,9 +121,11 @@ class _KanjiScreenState extends State<KanjiScreen>
                   children: [
                     Text(
                       item.reading,
-                      style: TextStyle(
+                      style: AppTheme.getBrushText(context).copyWith(
                         fontSize: 16,
-                        color: Colors.grey[600],
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? AppTheme.darkMuted
+                            : Colors.grey[600],
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -134,7 +133,7 @@ class _KanjiScreenState extends State<KanjiScreen>
                     const SizedBox(height: 4),
                     Text(
                       item.meaning,
-                      style: const TextStyle(
+                      style: AppTheme.getBrushText(context).copyWith(
                         fontSize: 14,
                         color: AppTheme.indigoBlue,
                       ),
@@ -150,7 +149,9 @@ class _KanjiScreenState extends State<KanjiScreen>
                       )
                     : Icon(
                         Icons.circle_outlined,
-                        color: Colors.grey[400],
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? AppTheme.darkMuted
+                            : Colors.grey[400],
                       ),
                 onTap: () => _showKanjiDetail(item),
               ),
@@ -169,30 +170,34 @@ class _KanjiScreenState extends State<KanjiScreen>
           Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: AppTheme.softGray.withOpacity(0.3),
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? AppTheme.darkMuted.withOpacity(0.3)
+                  : AppTheme.softGray.withOpacity(0.3),
               borderRadius: BorderRadius.circular(50),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.translate_rounded,
               size: 64,
-              color: AppTheme.softGray,
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? AppTheme.darkMuted
+                  : AppTheme.softGray,
             ),
           ),
           const SizedBox(height: 24),
           Text(
             '$level レベルの漢字',
-            style: const TextStyle(
+            style: AppTheme.getCalligraphyTitle(context).copyWith(
               fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: AppTheme.charcoalGray,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             'まだ漢字が追加されていません',
-            style: TextStyle(
+            style: AppTheme.getBrushText(context).copyWith(
               fontSize: 16,
-              color: Colors.grey[600],
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? AppTheme.darkMuted
+                  : Colors.grey[600],
             ),
           ),
         ],
@@ -207,9 +212,9 @@ class _KanjiScreenState extends State<KanjiScreen>
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
         height: MediaQuery.of(context).size.height * 0.7,
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        decoration: BoxDecoration(
+          color: AppTheme.getCardColor(context),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -221,7 +226,9 @@ class _KanjiScreenState extends State<KanjiScreen>
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey[300],
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? AppTheme.darkMuted
+                      : Colors.grey[300],
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -231,9 +238,8 @@ class _KanjiScreenState extends State<KanjiScreen>
             // Kanji character
             Text(
               item.japanese,
-              style: const TextStyle(
+              style: AppTheme.getCalligraphyTitle(context).copyWith(
                 fontSize: 48,
-                fontWeight: FontWeight.bold,
                 color: AppTheme.indigoBlue,
               ),
             ),
@@ -242,9 +248,11 @@ class _KanjiScreenState extends State<KanjiScreen>
             // Reading
             Text(
               item.reading,
-              style: TextStyle(
+              style: AppTheme.getBrushText(context).copyWith(
                 fontSize: 18,
-                color: Colors.grey[600],
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? AppTheme.darkMuted
+                    : Colors.grey[600],
               ),
             ),
             const SizedBox(height: 16),
@@ -258,7 +266,7 @@ class _KanjiScreenState extends State<KanjiScreen>
               ),
               child: Text(
                 item.meaning,
-                style: const TextStyle(
+                style: AppTheme.getBrushText(context).copyWith(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
                 ),

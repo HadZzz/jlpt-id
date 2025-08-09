@@ -14,17 +14,25 @@ class KanaScreen extends StatelessWidget {
       length: 2,
       initialIndex: initialTab,
       child: Scaffold(
+        backgroundColor: AppTheme.getBackgroundColor(context),
         appBar: AppBar(
+          backgroundColor: AppTheme.getBackgroundColor(context),
+          foregroundColor: AppTheme.getTextColor(context),
           title: Consumer<LearningProvider>(
             builder: (context, provider, child) {
               final totalHiragana = provider.hiragana.length;
               final totalKatakana = provider.katakana.length;
-              return Text('かな学習 (ひ:$totalHiragana カ:$totalKatakana)');
+              return Text(
+                'かな学習 (ひ:$totalHiragana カ:$totalKatakana)',
+                style: AppTheme.getCalligraphyTitle(context),
+              );
             },
           ),
           bottom: TabBar(
             labelColor: AppTheme.indigoBlue,
-            unselectedLabelColor: Colors.grey,
+            unselectedLabelColor: Theme.of(context).brightness == Brightness.dark
+                ? AppTheme.darkMuted
+                : Colors.grey,
             indicatorColor: AppTheme.indigoBlue,
             tabs: [
               Consumer<LearningProvider>(
@@ -86,16 +94,7 @@ class _KanaContent extends StatelessWidget {
             return GestureDetector(
               onTap: () => _showKanaDetail(context, item),
               child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
-                      blurRadius: 5,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
+                decoration: AppTheme.getCalligraphyCard(context).copyWith(
                   border: item.isLearned
                       ? Border.all(color: AppTheme.bambooGreen, width: 2)
                       : null,
@@ -105,9 +104,8 @@ class _KanaContent extends StatelessWidget {
                   children: [
                     Text(
                       item.japanese,
-                      style: const TextStyle(
+                      style: AppTheme.getCalligraphyTitle(context).copyWith(
                         fontSize: 32,
-                        fontWeight: FontWeight.bold,
                         color: AppTheme.indigoBlue,
                       ),
                       maxLines: 1,
@@ -116,9 +114,11 @@ class _KanaContent extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       item.reading,
-                      style: TextStyle(
+                      style: AppTheme.getBrushText(context).copyWith(
                         fontSize: 12,
-                        color: Colors.grey[600],
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? AppTheme.darkMuted
+                            : Colors.grey[600],
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -134,32 +134,35 @@ class _KanaContent extends StatelessWidget {
   }
 
   Widget _buildEmptyState(String kanaType) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.text_fields_rounded,
-            size: 64,
-            color: kanaType == 'hiragana' ? AppTheme.bambooGreen : AppTheme.sunsetOrange,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            kanaType == 'hiragana' ? 'ひらがな' : 'カタカナ',
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
+    return Builder(
+      builder: (context) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.text_fields_rounded,
+              size: 64,
+              color: kanaType == 'hiragana' ? AppTheme.bambooGreen : AppTheme.sunsetOrange,
             ),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            'まだ文字が追加されていません',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey,
+            const SizedBox(height: 16),
+            Text(
+              kanaType == 'hiragana' ? 'ひらがな' : 'カタカナ',
+              style: AppTheme.getCalligraphyTitle(context).copyWith(
+                fontSize: 24,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Text(
+              'まだ文字が追加されていません',
+              style: AppTheme.getBrushText(context).copyWith(
+                fontSize: 16,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? AppTheme.darkMuted
+                    : Colors.grey,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -171,9 +174,9 @@ class _KanaContent extends StatelessWidget {
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
         height: MediaQuery.of(context).size.height * 0.6,
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        decoration: BoxDecoration(
+          color: AppTheme.getCardColor(context),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -185,7 +188,9 @@ class _KanaContent extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey[300],
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? AppTheme.darkMuted
+                      : Colors.grey[300],
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -196,9 +201,8 @@ class _KanaContent extends StatelessWidget {
             Center(
               child: Text(
                 item.japanese,
-                style: const TextStyle(
+                style: AppTheme.getCalligraphyTitle(context).copyWith(
                   fontSize: 120,
-                  fontWeight: FontWeight.bold,
                   color: AppTheme.indigoBlue,
                 ),
               ),
@@ -209,7 +213,7 @@ class _KanaContent extends StatelessWidget {
             Center(
               child: Text(
                 item.reading,
-                style: const TextStyle(
+                style: AppTheme.getCalligraphyTitle(context).copyWith(
                   fontSize: 32,
                   fontWeight: FontWeight.w500,
                   color: AppTheme.sakuraPink,
@@ -228,7 +232,7 @@ class _KanaContent extends StatelessWidget {
               ),
               child: Text(
                 item.meaning,
-                style: const TextStyle(
+                style: AppTheme.getBrushText(context).copyWith(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                 ),

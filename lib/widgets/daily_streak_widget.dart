@@ -108,10 +108,9 @@ class _DailyStreakWidgetState extends State<DailyStreakWidget>
                 scale: _scaleAnimation.value,
                 child: Text(
                   '${widget.streak}',
-                  style: const TextStyle(
+                  style: AppTheme.getCalligraphyTitle(context).copyWith(
                     color: Colors.white,
                     fontSize: 24,
-                    fontWeight: FontWeight.bold,
                   ),
                 ),
               );
@@ -121,9 +120,9 @@ class _DailyStreakWidgetState extends State<DailyStreakWidget>
           const SizedBox(height: 4),
           
           // Label
-          const Text(
+          Text(
             '連続日数',
-            style: TextStyle(
+            style: AppTheme.getBrushText(context).copyWith(
               color: Colors.white,
               fontSize: 12,
               fontWeight: FontWeight.w500,
@@ -180,77 +179,100 @@ class StreakMilestone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: isAchieved ? AppTheme.bambooGreen.withOpacity(0.1) : Colors.grey.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: isAchieved ? AppTheme.bambooGreen : Colors.grey.withOpacity(0.3),
-          width: 1,
+    return Builder(
+      builder: (context) => Container(
+        padding: const EdgeInsets.all(16),
+        margin: const EdgeInsets.only(bottom: 12),
+        decoration: BoxDecoration(
+          color: isAchieved
+              ? AppTheme.bambooGreen.withOpacity(0.1)
+              : (Theme.of(context).brightness == Brightness.dark
+                  ? AppTheme.darkMuted.withOpacity(0.1)
+                  : Colors.grey.withOpacity(0.1)),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: isAchieved
+                ? AppTheme.bambooGreen
+                : (Theme.of(context).brightness == Brightness.dark
+                    ? AppTheme.darkMuted.withOpacity(0.3)
+                    : Colors.grey.withOpacity(0.3)),
+            width: 1,
+          ),
         ),
-      ),
-      child: Row(
-        children: [
-          // Milestone icon
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: isAchieved ? AppTheme.bambooGreen : Colors.grey,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(
-              isAchieved ? Icons.check_rounded : Icons.local_fire_department_rounded,
-              color: Colors.white,
-              size: 20,
-            ),
-          ),
-          
-          const SizedBox(width: 12),
-          
-          // Milestone info
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: isAchieved ? AppTheme.bambooGreen : Colors.grey[700],
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  description,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          
-          // Milestone number
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: isAchieved ? AppTheme.bambooGreen : Colors.grey,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              '$milestone日',
-              style: const TextStyle(
+        child: Row(
+          children: [
+            // Milestone icon
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: isAchieved
+                    ? AppTheme.bambooGreen
+                    : (Theme.of(context).brightness == Brightness.dark
+                        ? AppTheme.darkMuted
+                        : Colors.grey),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(
+                isAchieved ? Icons.check_rounded : Icons.local_fire_department_rounded,
                 color: Colors.white,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
+                size: 20,
               ),
             ),
-          ),
-        ],
+            
+            const SizedBox(width: 12),
+            
+            // Milestone info
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppTheme.getCalligraphyTitle(context).copyWith(
+                      fontSize: 16,
+                      color: isAchieved
+                          ? AppTheme.bambooGreen
+                          : (Theme.of(context).brightness == Brightness.dark
+                              ? AppTheme.darkMuted
+                              : Colors.grey[700]),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    description,
+                    style: AppTheme.getBrushText(context).copyWith(
+                      fontSize: 12,
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? AppTheme.darkMuted
+                          : Colors.grey[600],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            
+            // Milestone number
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: isAchieved
+                    ? AppTheme.bambooGreen
+                    : (Theme.of(context).brightness == Brightness.dark
+                        ? AppTheme.darkMuted
+                        : Colors.grey),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                '$milestone日',
+                style: AppTheme.getBrushText(context).copyWith(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

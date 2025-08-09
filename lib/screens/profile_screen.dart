@@ -10,8 +10,14 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.getBackgroundColor(context),
       appBar: AppBar(
-        title: const Text('プロフィール'),
+        backgroundColor: AppTheme.getBackgroundColor(context),
+        foregroundColor: AppTheme.getTextColor(context),
+        title: Text(
+          'プロフィール',
+          style: AppTheme.getCalligraphyTitle(context),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_rounded),
@@ -108,11 +114,10 @@ class ProfileScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           '学習統計',
-          style: TextStyle(
+          style: AppTheme.getCalligraphyTitle(context).copyWith(
             fontSize: 20,
-            fontWeight: FontWeight.bold,
           ),
         ),
         const SizedBox(height: 16),
@@ -167,47 +172,40 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildStatCard(String title, String value, IconData icon, Color color) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 5,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(8),
+    return Builder(
+      builder: (context) => Container(
+        padding: const EdgeInsets.all(16),
+        decoration: AppTheme.getCalligraphyCard(context),
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(icon, color: color, size: 24),
             ),
-            child: Icon(icon, color: color, size: 24),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: color,
+            const SizedBox(height: 8),
+            Text(
+              value,
+              style: AppTheme.getCalligraphyTitle(context).copyWith(
+                fontSize: 18,
+                color: color,
+              ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 12,
-              color: Colors.grey,
+            const SizedBox(height: 4),
+            Text(
+              title,
+              style: AppTheme.getBrushText(context).copyWith(
+                fontSize: 12,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? AppTheme.darkMuted
+                    : Colors.grey,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -216,28 +214,17 @@ class ProfileScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           '実績',
-          style: TextStyle(
+          style: AppTheme.getCalligraphyTitle(context).copyWith(
             fontSize: 20,
-            fontWeight: FontWeight.bold,
           ),
         ),
         const SizedBox(height: 16),
         
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 5,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
+          decoration: AppTheme.getCalligraphyCard(context),
           child: Column(
             children: [
               _buildAchievementItem(
@@ -268,50 +255,57 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildAchievementItem(String title, String description, IconData icon, bool isAchieved) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: isAchieved ? AppTheme.bambooGreen : Colors.grey[300],
-            borderRadius: BorderRadius.circular(8),
+    return Builder(
+      builder: (context) => Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: isAchieved ? AppTheme.bambooGreen : (Theme.of(context).brightness == Brightness.dark
+                  ? AppTheme.darkMuted
+                  : Colors.grey[300]),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(
+              isAchieved ? Icons.check_rounded : icon,
+              color: Colors.white,
+              size: 20,
+            ),
           ),
-          child: Icon(
-            isAchieved ? Icons.check_rounded : icon,
-            color: Colors.white,
-            size: 20,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: isAchieved ? AppTheme.bambooGreen : Colors.grey[600],
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: AppTheme.getCalligraphyTitle(context).copyWith(
+                    fontSize: 16,
+                    color: isAchieved ? AppTheme.bambooGreen : (Theme.of(context).brightness == Brightness.dark
+                        ? AppTheme.darkMuted
+                        : Colors.grey[600]),
+                  ),
                 ),
-              ),
-              Text(
-                description,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey[600],
+                Text(
+                  description,
+                  style: AppTheme.getBrushText(context).copyWith(
+                    fontSize: 12,
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? AppTheme.darkMuted
+                        : Colors.grey[600],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-        if (isAchieved)
-          const Icon(
-            Icons.verified_rounded,
-            color: AppTheme.bambooGreen,
-            size: 20,
-          ),
-      ],
+          if (isAchieved)
+            const Icon(
+              Icons.verified_rounded,
+              color: AppTheme.bambooGreen,
+              size: 20,
+            ),
+        ],
+      ),
     );
   }
 
@@ -319,27 +313,16 @@ class ProfileScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           '設定',
-          style: TextStyle(
+          style: AppTheme.getCalligraphyTitle(context).copyWith(
             fontSize: 20,
-            fontWeight: FontWeight.bold,
           ),
         ),
         const SizedBox(height: 16),
         
         Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 5,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
+          decoration: AppTheme.getCalligraphyCard(context),
           child: Column(
             children: [
               _buildSettingItem(
@@ -370,32 +353,59 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildSettingItem(String title, String subtitle, IconData icon, VoidCallback onTap) {
-    return ListTile(
-      leading: Icon(icon, color: AppTheme.indigoBlue),
-      title: Text(title),
-      subtitle: Text(subtitle),
-      trailing: const Icon(Icons.chevron_right_rounded),
-      onTap: onTap,
+    return Builder(
+      builder: (context) => ListTile(
+        leading: Icon(icon, color: AppTheme.indigoBlue),
+        title: Text(
+          title,
+          style: AppTheme.getBrushText(context).copyWith(
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: AppTheme.getBrushText(context).copyWith(
+            fontSize: 12,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? AppTheme.darkMuted
+                : Colors.grey[600],
+          ),
+        ),
+        trailing: Icon(
+          Icons.chevron_right_rounded,
+          color: Theme.of(context).brightness == Brightness.dark
+              ? AppTheme.darkMuted
+              : Colors.grey,
+        ),
+        onTap: onTap,
+      ),
     );
   }
 
   void _showSettings(BuildContext context) {
     showModalBottomSheet(
       context: context,
+      backgroundColor: Colors.transparent,
       builder: (context) => Container(
         padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: AppTheme.getCardColor(context),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               '設定',
-              style: TextStyle(
+              style: AppTheme.getCalligraphyTitle(context).copyWith(
                 fontSize: 20,
-                fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 20),
-            const Text('設定機能は開発中です'),
+            Text(
+              '設定機能は開発中です',
+              style: AppTheme.getBrushText(context),
+            ),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () => Navigator.pop(context),

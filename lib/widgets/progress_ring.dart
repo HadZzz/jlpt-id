@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
+import '../utils/app_theme.dart';
 
 class ProgressRing extends StatefulWidget {
   final double progress;
@@ -55,17 +56,7 @@ class _ProgressRingState extends State<ProgressRing>
     
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppTheme.getCalligraphyCard(context),
       child: Column(
         children: [
           // Progress Ring
@@ -88,17 +79,18 @@ class _ProgressRingState extends State<ProgressRing>
                       children: [
                         Text(
                           widget.subtitle,
-                          style: TextStyle(
+                          style: AppTheme.getCalligraphyTitle(context).copyWith(
                             fontSize: 20,
-                            fontWeight: FontWeight.bold,
                             color: color,
                           ),
                         ),
                         Text(
                           '完了',
-                          style: TextStyle(
+                          style: AppTheme.getBrushText(context).copyWith(
                             fontSize: 10,
-                            color: Colors.grey[600],
+                            color: Theme.of(context).brightness == Brightness.dark
+                                ? AppTheme.darkMuted
+                                : Colors.grey[600],
                           ),
                         ),
                       ],
@@ -114,7 +106,7 @@ class _ProgressRingState extends State<ProgressRing>
           // Title
           Text(
             widget.title,
-            style: const TextStyle(
+            style: AppTheme.getBrushText(context).copyWith(
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),

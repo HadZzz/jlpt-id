@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utils/app_theme.dart';
 
 class LearningCard extends StatelessWidget {
   final String title;
@@ -89,10 +90,9 @@ class LearningCard extends StatelessWidget {
                   // Title and subtitle
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: AppTheme.getCalligraphyTitle(context).copyWith(
                       color: Colors.white,
                       fontSize: 16,
-                      fontWeight: FontWeight.bold,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -100,7 +100,7 @@ class LearningCard extends StatelessWidget {
                   const SizedBox(height: 1),
                   Text(
                     subtitle,
-                    style: TextStyle(
+                    style: AppTheme.getBrushText(context).copyWith(
                       color: Colors.white.withOpacity(0.8),
                       fontSize: 11,
                     ),
@@ -134,7 +134,7 @@ class LearningCard extends StatelessWidget {
                   // Progress text
                   Text(
                     '${(progress * 100).toInt()}%',
-                    style: TextStyle(
+                    style: AppTheme.getBrushText(context).copyWith(
                       color: Colors.white.withOpacity(0.9),
                       fontSize: 10,
                       fontWeight: FontWeight.w500,

@@ -9,11 +9,17 @@ class RadicalScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.getBackgroundColor(context),
       appBar: AppBar(
+        backgroundColor: AppTheme.getBackgroundColor(context),
+        foregroundColor: AppTheme.getTextColor(context),
         title: Consumer<LearningProvider>(
           builder: (context, provider, child) {
             final totalRadicals = provider.radicals.length;
-            return Text('部首学習 ($totalRadicals radicals)');
+            return Text(
+              '部首学習 ($totalRadicals radicals)',
+              style: AppTheme.getCalligraphyTitle(context),
+            );
           },
         ),
       ),
@@ -43,16 +49,8 @@ class RadicalScreen extends StatelessWidget {
               return GestureDetector(
                 onTap: () => _showRadicalDetail(context, item),
                 child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
+                  decoration: AppTheme.getCalligraphyCard(context).copyWith(
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.08),
-                        blurRadius: 8,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
                     border: item.isLearned
                         ? Border.all(color: AppTheme.bambooGreen, width: 2)
                         : null,
@@ -62,9 +60,8 @@ class RadicalScreen extends StatelessWidget {
                     children: [
                       Text(
                         item.japanese,
-                        style: const TextStyle(
+                        style: AppTheme.getCalligraphyTitle(context).copyWith(
                           fontSize: 36,
-                          fontWeight: FontWeight.bold,
                           color: AppTheme.sunsetOrange,
                         ),
                         maxLines: 1,
@@ -73,9 +70,11 @@ class RadicalScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         item.reading,
-                        style: TextStyle(
+                        style: AppTheme.getBrushText(context).copyWith(
                           fontSize: 10,
-                          color: Colors.grey[600],
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? AppTheme.darkMuted
+                              : Colors.grey[600],
                           fontWeight: FontWeight.w500,
                         ),
                         maxLines: 1,
@@ -103,40 +102,42 @@ class RadicalScreen extends StatelessWidget {
   }
 
   Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: AppTheme.sunsetOrange.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(50),
+    return Builder(
+      builder: (context) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: AppTheme.sunsetOrange.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: const Icon(
+                Icons.auto_stories_rounded,
+                size: 64,
+                color: AppTheme.sunsetOrange,
+              ),
             ),
-            child: const Icon(
-              Icons.auto_stories_rounded,
-              size: 64,
-              color: AppTheme.sunsetOrange,
+            const SizedBox(height: 24),
+            Text(
+              '部首',
+              style: AppTheme.getCalligraphyTitle(context).copyWith(
+                fontSize: 24,
+              ),
             ),
-          ),
-          const SizedBox(height: 24),
-          const Text(
-            '部首',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: AppTheme.charcoalGray,
+            const SizedBox(height: 8),
+            Text(
+              'まだ部首が追加されていません',
+              style: AppTheme.getBrushText(context).copyWith(
+                fontSize: 16,
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? AppTheme.darkMuted
+                    : Colors.grey[600],
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'まだ部首が追加されていません',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -148,9 +149,9 @@ class RadicalScreen extends StatelessWidget {
       backgroundColor: Colors.transparent,
       builder: (context) => Container(
         height: MediaQuery.of(context).size.height * 0.7,
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        decoration: BoxDecoration(
+          color: AppTheme.getCardColor(context),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -162,7 +163,9 @@ class RadicalScreen extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey[300],
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? AppTheme.darkMuted
+                      : Colors.grey[300],
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -199,7 +202,7 @@ class RadicalScreen extends StatelessWidget {
                 ),
                 child: Text(
                   item.reading,
-                  style: const TextStyle(
+                  style: AppTheme.getBrushText(context).copyWith(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                     color: AppTheme.sunsetOrange,
@@ -215,28 +218,27 @@ class RadicalScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: Colors.grey[50],
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? AppTheme.darkCard.withOpacity(0.5)
+                      : Colors.grey[50],
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         '意味・説明',
-                        style: TextStyle(
+                        style: AppTheme.getCalligraphyTitle(context).copyWith(
                           fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: AppTheme.charcoalGray,
                         ),
                       ),
                       const SizedBox(height: 12),
                       Text(
                         item.meaning,
-                        style: const TextStyle(
+                        style: AppTheme.getBrushText(context).copyWith(
                           fontSize: 14,
                           height: 1.5,
-                          color: AppTheme.charcoalGray,
                         ),
                       ),
                     ],

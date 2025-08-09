@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'screens/home_screen.dart';
 import 'providers/learning_provider.dart';
+import 'providers/theme_provider.dart';
 import 'services/data_service.dart';
 import 'utils/app_theme.dart';
 import 'models/jlpt_item.dart';
@@ -19,14 +20,19 @@ class NihongoMasterApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => LearningProvider()),
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
       ],
-      child: MaterialApp(
-        title: 'Nihongo Master',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        darkTheme: AppTheme.darkTheme,
-        themeMode: ThemeMode.system,
-        home: const AppInitializer(),
+      child: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, child) {
+          return MaterialApp(
+            title: 'Nihongo Master',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: themeProvider.themeMode,
+            home: const AppInitializer(),
+          );
+        },
       ),
     );
   }
@@ -175,60 +181,86 @@ class _AppInitializerState extends State<AppInitializer> {
     if (_isLoading) {
       return Scaffold(
         body: Container(
-          decoration: const BoxDecoration(
-            gradient: AppTheme.sakuraGradient,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                AppTheme.paperWhite,
+                AppTheme.brushGray.withOpacity(0.1),
+              ],
+            ),
           ),
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // App logo/icon
+                // Zen app logo with calligraphy style
                 Container(
-                  width: 120,
-                  height: 120,
+                  width: 140,
+                  height: 140,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(60),
+                    color: AppTheme.paperWhite,
+                    borderRadius: BorderRadius.circular(70),
+                    border: Border.all(
+                      color: AppTheme.inkBlack.withOpacity(0.15),
+                      width: 2,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.08),
+                        blurRadius: 20,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
                   ),
-                  child: const Icon(
-                    Icons.school_rounded,
-                    size: 60,
-                    color: Colors.white,
+                  child: Icon(
+                    Icons.auto_stories_outlined,
+                    size: 70,
+                    color: AppTheme.inkBlack.withOpacity(0.8),
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 40),
                 
-                // App name
-                const Text(
+                // App name with calligraphy style
+                Text(
                   'Nihongo Master',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
+                  style: AppTheme.calligraphyTitle.copyWith(
+                    fontSize: 36,
+                    letterSpacing: 2.0,
+                    color: AppTheme.inkBlack,
                   ),
                 ),
-                const SizedBox(height: 8),
-                const Text(
+                const SizedBox(height: 12),
+                Text(
                   '日本語学習アプリ',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
+                  style: AppTheme.kanjiCalligraphy.copyWith(
+                    fontSize: 18,
+                    letterSpacing: 3.0,
+                    color: AppTheme.brushGray,
                   ),
                 ),
-                const SizedBox(height: 48),
+                const SizedBox(height: 60),
                 
-                // Loading indicator
-                const CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                // Zen loading indicator
+                SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    valueColor: AlwaysStoppedAnimation<Color>(AppTheme.inkBlack.withOpacity(0.6)),
+                    backgroundColor: AppTheme.inkBlack.withOpacity(0.1),
+                  ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 24),
                 
-                // Loading message
+                // Loading message with brush text style
                 Text(
                   _loadingMessage,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: AppTheme.brushText.copyWith(
                     fontSize: 16,
+                    color: AppTheme.brushGray,
+                    letterSpacing: 0.5,
                   ),
                 ),
               ],
