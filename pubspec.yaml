@@ -1,0 +1,54 @@
+name: nihongo_master
+description: A modern Japanese learning app for JLPT preparation with beautiful UI
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # UI & Navigation
+  cupertino_icons: ^1.0.2
+  google_fonts: ^6.1.0
+  flutter_svg: ^2.0.9
+  lottie: ^2.7.0
+  
+  # State Management
+  provider: ^6.1.1
+  
+  # Local Storage
+  shared_preferences: ^2.2.2
+  sqflite: ^2.3.0
+  
+  # Utilities
+  path: ^1.8.3
+  intl: ^0.18.1
+  
+  # Animations
+  flutter_staggered_animations: ^1.1.1
+  animated_text_kit: ^4.2.2
+  
+  # CSV Parsing
+  csv: ^5.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/data/
+    - assets/data/kosakata/
+    - assets/data/kanji/
+    - assets/data/kana/
+    - assets/data/radikal/
